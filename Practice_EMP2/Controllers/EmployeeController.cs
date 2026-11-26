@@ -9,25 +9,30 @@ namespace Practice_EMP2.Controllers
     [Route("api/[Controller]")]
     public class EmployeeController : ControllerBase
     {
-        IEmployeeService employeeservice;
-        public EmployeeController()
+        //Start the DI Implemendation - this make loosly coupled  and instanse pass though parapmeter
+
+        private readonly IEmployeeService _employeeservice;
+        public EmployeeController(IEmployeeService employeeservicee) // 1. container passes the new instance here
         {
-            employeeservice = new EmployeeService();
+            _employeeservice = employeeservicee; // 2. you save that same instance in the field
         }
+
+        //Stop the DI Implemendation
+
+
+
         [HttpGet]
         [Route("GetEmployeeRecord")]
         public async  Task<IActionResult> GetEmployeeRecord()
         {
-            //IEmployeeService employeeservice = new EmployeeService();
-            var Data = employeeservice.GetEmployees();
+            var Data = _employeeservice.GetEmployees();
             return Ok(Data);
         }
         [HttpGet]
         [Route("GetEmployeeById/{id}")]
         public async Task<IActionResult> GetEmployeeById([FromRoute] int id)
         {
-            //IEmployeeService employeeService = new EmployeeService();
-            var Data = employeeservice.GetEmployeeById(id);
+            var Data = _employeeservice.GetEmployeeById(id);
             if (Data == null)
                 return NotFound();
             return Ok(Data);
@@ -36,18 +41,15 @@ namespace Practice_EMP2.Controllers
         [Route("GetEmployeeByName")]
         public async Task<IActionResult> GetEmployeeByName(string name)
         {
-            //IEmployeeService employeeService = new EmployeeService();
-            var Data = employeeservice.GetEmployeeByName(name);
+            var Data = _employeeservice.GetEmployeeByName(name);
             return Ok();
         }
 
         [HttpPost]
         [Route("CreateEmployeRecord")]
         public async Task<IActionResult> CreateEmployeRecord([FromBody] Employee employee)
-        {
-            //IEmployeeService employeeservice = new EmployeeService();
-            
-            var Data = employeeservice.CreateEmployee(employee);
+        {            
+            var Data = _employeeservice.CreateEmployee(employee);
             return Ok(Data);
         }
 
@@ -55,8 +57,7 @@ namespace Practice_EMP2.Controllers
         [Route("UpdateEmployeRecord/{id}")]
         public async Task<IActionResult> UpdateEmployeRecord([FromRoute] int id, [FromBody] Employee employees)
         {
-            //IEmployeeService employeeService = new EmployeeService();
-            var Data = employeeservice.UpdateEmployee(id, employees);
+            var Data = _employeeservice.UpdateEmployee(id, employees);
             if (Data == null)
                 return NotFound();
             return Ok(Data);
@@ -65,8 +66,7 @@ namespace Practice_EMP2.Controllers
         [Route("DeleteEmployeeRecord/{id}")]
         public async Task<IActionResult> DeleteEmployeeRecord(int id)
         {
-            //IEmployeeService employeeService = new EmployeeService();
-            var Data = employeeservice.DeleteEmployee(id);
+            var Data = _employeeservice.DeleteEmployee(id);
             if (Data == false)
                 return NotFound();
             return Ok(Data);
@@ -75,8 +75,7 @@ namespace Practice_EMP2.Controllers
         [Route("SearchEmployeeRecord/{name}")]
         public async Task<IActionResult> SearchEmployeeRecord(string name)
         {
-            //IEmployeeService employeeService = new EmployeeService();
-            var Data = employeeservice.GetSearchEmployee(name);
+            var Data = _employeeservice.GetSearchEmployee(name);
             if (Data == null)
                 return NotFound();
             return Ok(Data);
