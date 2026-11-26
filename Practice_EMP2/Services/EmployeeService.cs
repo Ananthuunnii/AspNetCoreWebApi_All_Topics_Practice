@@ -13,18 +13,23 @@ namespace Practice_EMP2.Services
             new EmployeeDto {Id = 1, Name = "Antony"},
             new EmployeeDto {Id = 2, Name = "Shangar"}
         };
+        private readonly List<Employee> _emplist2 = new List<Employee>
+        {
+            new Employee {Id = 1, Name = "Antony", Designation = "Software Engineer",Salary = 200000, Age = 35},
+            new Employee {Id = 2, Name = "Shangar",Designation = "FullStack Enginer",Salary = 130000, Age = 28}
+        };
         public List<EmployeeDto> GetEmployees()
         {
             return _emplist;
         }
 
-        public EmployeeDto GetEmployeeById(int id)
+        public EmployeeDto? GetEmployeeById(int id)
         {
             var employee = _emplist.FirstOrDefault(e=> e.Id == id);
             return employee;
         }
 
-        public EmployeeDto GetEmployeeByName(string Name)
+        public EmployeeDto? GetEmployeeByName(string Name)
         {
             var employee = _emplist.FirstOrDefault(e => e.Name == Name);
             return employee;
