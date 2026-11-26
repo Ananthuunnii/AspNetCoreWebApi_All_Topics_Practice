@@ -1,5 +1,6 @@
 ﻿
 using Microsoft.AspNetCore.Http.HttpResults;
+using Practice_EMP2.DTOs;
 using Practice_EMP2.Interfaces;
 using Practice_EMP2.Model;
 
@@ -7,29 +8,29 @@ namespace Practice_EMP2.Services
 {
     public class EmployeeService : IEmployeeService
     {
-        private readonly List<Employee> _emplist = new List<Employee>
+        private readonly List<EmployeeDto> _emplist = new List<EmployeeDto>
         {
-            new Employee {Id = 1, name = "Antony"},
-            new Employee {Id = 2, name = "Shangar"}
+            new EmployeeDto {Id = 1, Name = "Antony"},
+            new EmployeeDto {Id = 2, Name = "Shangar"}
         };
-        public List<Employee> GetEmployees()
+        public List<EmployeeDto> GetEmployees()
         {
             return _emplist;
         }
 
-        public Employee GetEmployeeById(int id)
+        public EmployeeDto GetEmployeeById(int id)
         {
             var employee = _emplist.FirstOrDefault(e=> e.Id == id);
             return employee;
         }
 
-        public Employee GetEmployeeByName(string Name)
+        public EmployeeDto GetEmployeeByName(string Name)
         {
-            var employee = _emplist.FirstOrDefault(e => e.name == Name);
+            var employee = _emplist.FirstOrDefault(e => e.Name == Name);
             return employee;
         }
 
-        public Employee CreateEmployee(Employee employee)
+        public EmployeeDto CreateEmployee(EmployeeDto employee)
         {
             if (_emplist.Count() <= 0)
             {
@@ -45,30 +46,30 @@ namespace Practice_EMP2.Services
         }
 
 
-        public Employee UpdateEmployee(int id,Employee employees)
+        public EmployeeDto UpdateEmployee(int id, EmployeeDto employees)
         {
             var checkid = _emplist.FirstOrDefault(e => e.Id == id);
             if (checkid == null)
                 return null;
 
             checkid.Id = employees.Id;
-            checkid.name = employees.name;
+            checkid.Name = employees.Name;
 
             return checkid;
         }
 
         public bool DeleteEmployee(int id)
         {
-            Employee? employees = _emplist.FirstOrDefault(e => e.Id == id);
+            EmployeeDto? employees = _emplist.FirstOrDefault(e => e.Id == id);
             if (employees == null)
                 return false;
             _emplist.Remove(employees);
             return true;
         }
 
-        public List<Employee> GetSearchEmployee(string name)
+        public List<EmployeeDto> GetSearchEmployee(string name)
         {
-            List<Employee> emplist = _emplist.Where(e => e.name.Contains(name)).ToList();
+            List<EmployeeDto> emplist = _emplist.Where(e => e.Name.Contains(name)).ToList();
             if (emplist.Count() == null)
                 return null;
             return emplist;
