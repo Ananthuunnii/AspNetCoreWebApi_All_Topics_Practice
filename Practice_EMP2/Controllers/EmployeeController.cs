@@ -1,7 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Practice_EMP2.DTOs;
 using Practice_EMP2.Interfaces;
 using Practice_EMP2.Model;
-using Practice_EMP2.Services;
+//using Practice_EMP2.Services;
 
 namespace Practice_EMP2.Controllers
 {
@@ -43,7 +44,7 @@ namespace Practice_EMP2.Controllers
 
         [HttpPost]
         [Route("CreateEmployeRecord")]
-        public async Task<IActionResult> CreateEmployeRecord([FromBody] Employee employee)
+        public async Task<IActionResult> CreateEmployeRecord([FromBody] EmployeeDto employee)
         {            
             var Data = _employeeservice.CreateEmployee(employee);
             return Ok(Data);
@@ -51,7 +52,7 @@ namespace Practice_EMP2.Controllers
 
         [HttpPut]
         [Route("UpdateEmployeRecord/{id}")]
-        public async Task<IActionResult> UpdateEmployeRecord([FromRoute] int id, [FromBody] Employee employees)
+        public async Task<IActionResult> UpdateEmployeRecord([FromRoute] int id, [FromBody] EmployeeDto employees)
         {
             var Data = _employeeservice.UpdateEmployee(id, employees);
             if (Data == null)
