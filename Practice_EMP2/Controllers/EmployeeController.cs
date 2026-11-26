@@ -9,15 +9,11 @@ namespace Practice_EMP2.Controllers
     [Route("api/[Controller]")]
     public class EmployeeController : ControllerBase
     {
-        //Start the DI Implemendation - this make loosly coupled  and instanse pass though parapmeter
-
         private readonly IEmployeeService _employeeservice;
-        public EmployeeController(IEmployeeService employeeservicee) // 1. container passes the new instance here
+        public EmployeeController(IEmployeeService employeeservicee)
         {
-            _employeeservice = employeeservicee; // 2. you save that same instance in the field
+            _employeeservice = employeeservicee;
         }
-
-        //Stop the DI Implemendation
 
 
 
