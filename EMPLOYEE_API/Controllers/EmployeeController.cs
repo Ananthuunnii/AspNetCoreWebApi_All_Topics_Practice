@@ -2,6 +2,8 @@
 using Practice_EMP2.DTOs;
 using Practice_EMP2.Interfaces;
 using Practice_EMP2.Model;
+using System.Text;
+using System.Text.Json;
 //using Practice_EMP2.Services;
 
 namespace Practice_EMP2.Controllers
@@ -15,6 +17,62 @@ namespace Practice_EMP2.Controllers
         {
             _employeeservice = employeeservicee;
         }
+
+        [HttpGet]
+        [Route("GetApiToApiConnection")]
+        public async Task<IActionResult> GetApiToApiConnection()
+        {
+            HttpClient client = new HttpClient();
+            string url = "https://localhost:7280/api/Employeev2/GetEmployAllRecords";
+            HttpResponseMessage response = await client.GetAsync(url);
+            HttpContent content = response.Content;
+
+            string result = await content.ReadAsStringAsync();
+            return Ok(Content(result,"application/json"));
+
+        }
+
+        [HttpGet]
+        [Route("GetEmployeByQueryApiToApi/{id}")]
+        public async Task<IActionResult> GetEmployeByQuery_ApiToApi([FromQuery] int id, [FromQuery] string name)
+        {
+            HttpClient client = new HttpClient();
+            string url = $"https://localhost:7280/api/EmployeeV2/GetUsersByQuery?UserId={id}&UserName={name}";
+            HttpResponseMessage response = await client.GetAsync(url);
+            HttpContent content = response.Content;
+
+            string result = await content.ReadAsStringAsync();
+            return Ok(Content(result,"application/json"));
+        }
+
+        [HttpPost]
+        [Route("CreateUserFromLocalHostApi")]
+        public async Task<IActionResult> CreateUserFromLocalHostApi()
+        {
+            var userDetails = new
+            {
+                id = 102,
+                name = "amar"
+            };
+
+
+            string jsondata = JsonSerializer.Serialize(userDetails);
+
+            StringContent content = new StringContent(jsondata, Encoding.UTF8, "application/json");
+
+
+            string url = $"https://localhost:7280/api/Employeev2/CreateEmployee";
+
+            HttpClient client = new HttpClient();
+
+            HttpResponseMessage response = await client.PostAsync(url, content);
+
+            string result = await response.Content.ReadAsStringAsync();
+
+            EmployeeDto? nUser = JsonSerializer.Deserialize<EmployeeDto>(result);
+            return Content(result,"application/json");
+        }
+
 
 
 
