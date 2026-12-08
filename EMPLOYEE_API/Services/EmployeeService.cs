@@ -11,7 +11,9 @@ namespace Practice_EMP2.Services
         private readonly List<EmployeeDto> _emplist = new List<EmployeeDto>
         {
             new EmployeeDto {Id = 1, Name = "Antony"},
-            new EmployeeDto {Id = 2, Name = "Shangar"}
+            new EmployeeDto {Id = 2, Name = "Shangar"},
+            new EmployeeDto {Id = 3, Name = "Das"},
+            new EmployeeDto {Id = 4, Name = "JackyChan"}
         };
         private readonly List<Employee> _emplist2 = new List<Employee>
         {
