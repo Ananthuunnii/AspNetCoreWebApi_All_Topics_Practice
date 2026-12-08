@@ -160,8 +160,7 @@ namespace Practice_EMP2.Controllers
 
             StringContent content = new StringContent(jsondata, Encoding.UTF8, "application/json");
 
-
-            string url = $"https://localhost:7280/api/Employeev2/UpdateUserEMP?Uid={UserId}";
+                string url = $"https://localhost:7280/api/Employeev2/UpdateUserEMP?Uid={UserId}";
 
             HttpClient client = new HttpClient();
 
@@ -178,5 +177,32 @@ namespace Practice_EMP2.Controllers
             NewUserDto? nUser = JsonSerializer.Deserialize<NewUserDto>(result);
             return Content(result, "application/json");
         }
+        [HttpDelete]
+        [Route("DeleteEmployeesApiToApi")]
+        public async Task<IActionResult> DeleteEmployeesApiToApi([FromQuery] int UserId)
+        {
+
+            using HttpClient client = new HttpClient();
+            string url = $"https://localhost:7280/api/Employeev2/DeleteOneEmployeeRecord?UserId={UserId}";
+
+            //client.DefaultRequestHeaders.Add("APIKEY","MISARD@123")
+            using HttpResponseMessage response = await client.DeleteAsync(url); 
+
+            string result = await response.Content.ReadAsStringAsync();
+
+            if (!response.IsSuccessStatusCode)
+            {
+                return StatusCode((int)response.StatusCode, result);
+            }
+
+            Response.StatusCode = (int)response.StatusCode;
+            return Content(result, "application/Json");
+
+        }
+
+
+
+
+
     }
 }
