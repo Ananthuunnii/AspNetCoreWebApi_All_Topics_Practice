@@ -1,3 +1,4 @@
+using EMPLOYEE_API.Middleware;
 using Practice_EMP2.Interfaces;
 using Practice_EMP2.Services;
 
@@ -12,17 +13,21 @@ builder.Services.AddSingleton<IEmployeeService, EmployeeService>();
 var app = builder.Build();
 
 // first middleware / component
-app.UseHttpsRedirection();  // it will redirect the http request to https request
+app.UseHttpsRedirection();
 
 
 //Second middleware / component 
 //Login
-app.Use((HttpContext context,RequestDelegate next) => 
-{
-    string? UserName = context.Request.Headers["UserName"];
-    Console.WriteLine($"UserName : {UserName}");
-    return next(context);
-});
+//app.Use((HttpContext context,RequestDelegate next) => 
+//{
+//    string? UserName = context.Request.Headers["UserName"];
+//    Console.WriteLine($"UserName : {UserName}");
+//    return next(context);
+//});
+
+app.UseMiddleware<LoggingMiddleware>();
+
+
 
 
 //Third middleware / component 
