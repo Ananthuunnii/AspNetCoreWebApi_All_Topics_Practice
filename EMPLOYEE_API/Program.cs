@@ -1,4 +1,4 @@
-using EMPLOYEE_API.Middleware;
+using EMPLOYEE_API.Extensions;
 using Practice_EMP2.Interfaces;
 using Practice_EMP2.Services;
 
@@ -8,15 +8,13 @@ builder.Services.AddControllers();
 
 builder.Services.AddEndpointsApiExplorer();
 
-builder.Services.AddSingleton<IEmployeeService, EmployeeService>();
+builder.Services.DIExtention();     // this logic i the extention folder
 
 var app = builder.Build();
 
 
 app.UseHttpsRedirection();
-app.UseMiddleware<LoggingMiddleware>();
-app.UseMiddleware<AuthenticationMiddleware>();
-app.UseMiddleware<AutherizationMiddleware>();
+app.UseCustomeMiddleware();         // this logic i the extention folder
 app.MapControllers();
     
 

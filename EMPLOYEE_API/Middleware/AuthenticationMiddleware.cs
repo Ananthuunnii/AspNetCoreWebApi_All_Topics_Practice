@@ -1,20 +1,5 @@
 ﻿namespace EMPLOYEE_API.Middleware
 {
-    //app.Use((HttpContext context,RequestDelegate next) => 
-    //{
-    //    string? UserName = context.Request.Headers["UserName"];
-    //    if (UserName != "Admin")
-    //    {
-    //        context.Response.StatusCode = 401;
-    //        return context.Response.WriteAsync("UnAuthenticated User");
-    //    }
-    //    else
-        //{
-        //    //context.Response.StatusCode = 200;
-        //    //context.Response.WriteAsync("Authenticated User");
-        //    return next(context);
-        //}
-        //});
 public class AuthenticationMiddleware
 {
         private readonly RequestDelegate _next;
@@ -33,8 +18,6 @@ public class AuthenticationMiddleware
             }
             else
             {
-                //context.Response.StatusCode = 200;
-                //context.Response?.WriteAsync("Authenticated User");
                 await _next(context);
             }
         }
