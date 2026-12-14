@@ -12,11 +12,11 @@ builder.Services.AddSingleton<IEmployeeService, EmployeeService>();
 
 var app = builder.Build();
 
-// first middleware / component
+// custome middleware / component
 app.UseHttpsRedirection();
 
 
-//Second middleware / component 
+//First middleware / component 
 //Login
 //app.Use((HttpContext context,RequestDelegate next) => 
 //{
@@ -27,11 +27,9 @@ app.UseHttpsRedirection();
 
 app.UseMiddleware<LoggingMiddleware>();
 
-
-
-
-//Third middleware / component 
+//Second middleware / component 
 //Authentication
+/*
 app.Use((HttpContext context,RequestDelegate next) => 
 {
     string? UserName = context.Request.Headers["UserName"];
@@ -47,7 +45,9 @@ app.Use((HttpContext context,RequestDelegate next) =>
         return next(context);
     }
 });
-
+*/
+app.UseMiddleware<AuthenticationMiddleware>();
+/*
 //Third middleware / component 
 //Authrization
 app.Use((HttpContext context, RequestDelegate next) =>
@@ -64,8 +64,10 @@ app.Use((HttpContext context, RequestDelegate next) =>
         return context.Response.WriteAsync("UnAuthenticated User");
     }
 });
-
+*/
+app.UseMiddleware<AutherizationMiddleware>();
 
 app.MapControllers();
+
 
 app.Run();
