@@ -1,4 +1,6 @@
-﻿using System.Security.Claims;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Security.Claims;
 
 namespace EMPLOYEE_API.Middleware
 {
@@ -38,10 +40,15 @@ public class AuthenticationMiddleware
                     new Claim(ClaimTypes.Country,"India")
                 };
                 var identity = new ClaimsIdentity(claims, "customeAuthentication");
-                context.User = new ClaimsPrincipal(identity);
+                var principal = new ClaimsPrincipal(identity);
+                context.User = principal;
+                //await context.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,principal);
+                await context.SignInAsync(principal);
             }
+
             var isAuthAfter = context.User.Identity?.IsAuthenticated;
             await _next(context);
         }
     }
 }
+    
