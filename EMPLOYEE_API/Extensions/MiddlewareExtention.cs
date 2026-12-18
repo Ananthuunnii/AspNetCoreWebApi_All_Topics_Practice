@@ -6,9 +6,9 @@ namespace EMPLOYEE_API.Extensions
     {
         public static IApplicationBuilder UseCustomeMiddleware(this IApplicationBuilder app)
         {
-            app.UseMiddleware<LoggingMiddleware>();
+            //app.UseMiddleware<LoggingMiddleware>();
             app.UseMiddleware<AuthenticationMiddleware>();
-            app.UseMiddleware<AutherizationMiddleware>();
+            //app.UseMiddleware<AutherizationMiddleware>();
 
             return app;
         }
