@@ -200,6 +200,42 @@ namespace Practice_EMP2.Controllers
 
         }
 
+        //--------Authentication Test-------------------
+        [HttpGet]
+        [Route("GetEmployeeTestRecord")]
+        public async Task<IActionResult> GetEmployeeTestRecord()
+        {
+            var isauth = HttpContext.User.Identity.IsAuthenticated;
+            if (isauth) 
+            {
+                var Data = _employeeservice.GetEmployees();
+                return Ok(Data);
+            }
+            else
+            {
+                return Unauthorized("User Not Allowed");
+            }
+        }
+        [HttpGet]
+        [Route("GetEmployClames")]
+        public IActionResult GetEmployClames()
+        {
+            if (HttpContext.User.Identity.IsAuthenticated)
+            {
+                var clames = HttpContext.User.Claims.Select(x =>new 
+                {
+                    clamexType = x.Type,
+                    clamexValue = x.Value
+                }).ToList();
+                Console.WriteLine(clames);
+                return Ok(clames);
+            }
+            else
+            {
+                return Unauthorized("you don't have access to this module");
+            }
+        }
+
 
 
 
