@@ -44,7 +44,7 @@ public class AuthenticationMiddleware
                 context.User = principal;
                 //await context.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,principal);
                 await context.SignInAsync(principal);
-            }
+            }           
 
             var isAuthAfter = context.User.Identity?.IsAuthenticated;
             await _next(context);
