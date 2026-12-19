@@ -27,14 +27,16 @@ public class AuthenticationMiddleware
         //}
         // step - 2
         public async Task InvokeAsync(HttpContext context)
-        { 
-            var username = context.Request.Headers["Username"];
+        {
+            //var username = context.Request.Headers["Username"];
+            var Companyname = context.Request.Headers["Companyname"];
+
             var isAuthBefore = context.User.Identity?.IsAuthenticated;
-            if (username == "LOKY")
+            if (Companyname == "jio")
             {
                 var claims = new List<Claim>()
                 {
-                    new Claim(ClaimTypes.Name, username),
+                    new Claim(ClaimTypes.Name, Companyname),
                     new Claim(ClaimTypes.HomePhone,"9148365745"),
                     new Claim(ClaimTypes.Email,"madan@gmail.com"),
                     new Claim(ClaimTypes.Country,"India")
