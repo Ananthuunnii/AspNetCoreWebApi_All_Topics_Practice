@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using System.Security.Claims;
 
-namespace EMPLOYEE_API.Middleware
+namespace EMPLOYEE.API
 {
 public class AuthenticationMiddleware
 {

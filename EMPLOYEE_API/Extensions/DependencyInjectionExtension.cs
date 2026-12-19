@@ -1,14 +1,15 @@
-﻿using Practice_EMP2.Interfaces;
-using Practice_EMP2.Services;
+﻿using EMPLOYEE.APP;
+using EMPLOYEE.INFRA;
 
-namespace EMPLOYEE_API.Extensions
+namespace EMPLOYEE.API
 {
     public static class DependencyInjectionExtension
     {
         public static IServiceCollection DIExtention(this IServiceCollection Services)
         {
 
-            Services.AddSingleton<IEmployeeService, EmployeeService>();
+            Services.AddScoped<IEmployeeService, EmployeeService>();
+            Services.AddScoped<IEmployeeRepo, EmployeeRepo>();
             return Services;
         }
     }

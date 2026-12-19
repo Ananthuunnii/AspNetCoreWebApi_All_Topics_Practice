@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace EMPLOYEE_API.Controllers
+namespace EMPLOYEE.API
 {
     [ApiController]
     [Route("api/[Controller]")]

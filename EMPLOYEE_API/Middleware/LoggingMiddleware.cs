@@ -1,4 +1,4 @@
-﻿namespace EMPLOYEE_API.Middleware
+﻿namespace EMPLOYEE.API
 {
     public class LoggingMiddleware
     {

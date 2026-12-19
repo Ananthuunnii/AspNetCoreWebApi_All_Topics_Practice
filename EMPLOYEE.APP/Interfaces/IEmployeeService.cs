@@ -1,8 +1,5 @@
-﻿using Practice_EMP2.DTOs;
-using Practice_EMP2.Model;
-
-
-namespace Practice_EMP2.Interfaces
+﻿using EMPLOYEE.DOM;
+namespace EMPLOYEE.APP
 {
     public interface IEmployeeService
     {

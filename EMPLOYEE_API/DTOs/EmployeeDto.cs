@@ -1,4 +1,4 @@
-﻿namespace Practice_EMP2.DTOs
+﻿namespace EMPLOYEE.API
 {
     public class EmployeeDto
     {

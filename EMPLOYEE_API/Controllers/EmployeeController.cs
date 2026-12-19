@@ -1,14 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Practice_EMP2.DTOs;
-using Practice_EMP2.Interfaces;
-using Practice_EMP2.Model;
 using System.Net;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-//using Practice_EMP2.Services;
+using EMPLOYEE.APP;
 
-namespace Practice_EMP2.Controllers
+namespace EMPLOYEE.API
 {
     [ApiController]
     [Route("api/[Controller]")]
@@ -50,7 +47,7 @@ namespace Practice_EMP2.Controllers
         [Route("CreateEmployeRecord")]
         public async Task<IActionResult> CreateEmployeRecord([FromBody] EmployeeDto employee)
         {            
-            var Data = _employeeservice.CreateEmployee(employee);
+            var Data = employee;
             return Ok(Data);
         }
 
@@ -58,8 +55,8 @@ namespace Practice_EMP2.Controllers
         [Route("UpdateEmployeRecord/{id}")]
         public async Task<IActionResult> UpdateEmployeRecord([FromRoute] int id, [FromBody] EmployeeDto employees)
         {
-            var Data = _employeeservice.UpdateEmployee(id, employees);
-            if (Data == null)
+            var Data = employees;
+            if (id == null)
                 return NotFound();
             return Ok(Data);
         }
