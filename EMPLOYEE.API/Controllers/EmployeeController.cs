@@ -1,9 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using EMPLOYEE.APP;
+using Microsoft.AspNetCore.Cors;
 
 
 namespace EMPLOYEE.API
 {
+    //[EnableCors("mypolicy")]
     [ApiController]
     [Route("api/[Controller]")]
     public class EmployeeController : ControllerBase
@@ -15,7 +17,7 @@ namespace EMPLOYEE.API
         }
 
 
-
+        //[DisableCors]
         [HttpGet]
         [Route("GetEmployeeRecord")]
         public async  Task<IActionResult> GetEmployeeRecord()
@@ -57,6 +59,7 @@ namespace EMPLOYEE.API
                 return NotFound();
             return Ok(Data);
         }
+        
         [HttpDelete]
         [Route("DeleteEmployeeRecord/{id}")]
         public async Task<IActionResult> DeleteEmployeeRecord(int id)
