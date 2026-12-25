@@ -16,7 +16,11 @@ builder.Services.DIExtention();
 var app = builder.Build();
 
 app.UseHttpsRedirection();
+app.UseAuthentication();        // using Authentication to check the Authenticated or not
 
+app.UseWhen((context) => context.User.Identity?.IsAuthenticated != true,
+    app =>
+    {
 app.UseCustomeMiddleware();
 
 app.MapControllers();

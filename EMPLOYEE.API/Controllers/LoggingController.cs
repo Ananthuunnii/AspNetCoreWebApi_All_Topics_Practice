@@ -10,14 +10,14 @@ namespace EMPLOYEE.API
         //[Route("SignIn")]
         public IActionResult SignIn([FromHeader] string Username, [FromHeader]string password)
         {
-            if (Username == "Loky" && password == "Loky")
+            if (Username != "Lokey" && password != "Lokey")
             {
-                Console.WriteLine($"I am inside loggin middleware");
-                Console.WriteLine($"UserName of logged in Person : {Username}");
-                HttpContext.Request.Headers["Companyname"] = "Jio";
-                return Ok("SignIn Sucessfull ,- add the company name as jio in header");
+                return Unauthorized("Unautherised User");
             }
-            return Unauthorized("Unautherised User");
+            Console.WriteLine($"UserName of logged in Person : {Username}");
+            string cookie = HttpContext.Request.Cookies[".AspNetCore.Cookies"];
+            return Ok(cookie);
+            
         }
     }
 }

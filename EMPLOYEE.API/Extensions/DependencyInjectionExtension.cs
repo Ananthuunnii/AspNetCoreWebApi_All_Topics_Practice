@@ -1,4 +1,5 @@
 ﻿using EMPLOYEE.APP;
+using EMPLOYEE.APP.Services;
 using EMPLOYEE.INFRA;
 
 namespace EMPLOYEE.API
@@ -12,7 +13,9 @@ namespace EMPLOYEE.API
             Services.AddScoped<IEmployeeService, EmployeeService>();
             Services.AddScoped<IEmployeeRepo, EmployeeRepo>();
             Services.AddScoped<IEmployRecordFethingService, EmployRecordFethingService>();
+            Services.AddScoped<IAuthenticationCookiService, AuthenticationCookiService>();
             return Services;
         }
     }
 }
+ 

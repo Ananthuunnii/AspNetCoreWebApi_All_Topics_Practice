@@ -7,25 +7,15 @@
         {
             _next = next;
         }
-        //public async Task InvokeAsync(HttpContext context)
-        //{
-        //    string? UserName = context.Request.Headers["UserName"];
-        //    Console.WriteLine($"I am inside loggin middleware");
-        //    Console.WriteLine($"UserName of logged in Person : {UserName}");
-        //    await _next(context);
-
-        //}
-
         public async Task InvokeAsync(HttpContext context)
         {
             string? UserName = context.Request.Headers["UserName"];
             string? Password = context.Request.Headers["Password"];
 
-            if (UserName == "" && Password == "")
+            if (UserName == "Lokey" && Password == "Lokey")
             {
                 Console.WriteLine($"I am inside loggin middleware");
                 Console.WriteLine($"UserName of logged in Person : {UserName}");
-
             }
 
             await _next(context);
