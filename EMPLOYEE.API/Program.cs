@@ -21,6 +21,8 @@ app.UseAuthentication();        // using Authentication to check the Authenticat
 app.UseWhen((context) => context.User.Identity?.IsAuthenticated != true,
     app =>
     {
+        app.UseCustomeMiddleware();
+    });
 app.UseCustomeMiddleware();
 
 app.MapControllers();
